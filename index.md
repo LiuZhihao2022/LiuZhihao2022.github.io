@@ -44,6 +44,14 @@ I am currently interested in research topics related to embodied intelligence, m
 
 *Selected publications and preprints. \* indicates corresponding author or equal contribution.*
 
+### 2026
+
+1. **STEAM: Self-Supervised Temporal Ensemble Advantage Modeling for Real-World Robot Learning**  
+   **Zhihao Liu**, Qiuyi Gu, Yitao Wang, Dongming Qiao, Yixian Zhang, Shuaihang Chen, Liangzhi Shi, Tianxing Zhou, Zefang Huang, Kang Chen, Zhen Guo, Quanlu Zhang, Jincheng Yu, Xiaodan Liang, Guoliang Fan, Yu Wang, Feng Gao, Xinlei Chen, Chao Yu  
+   *arXiv preprint (2026)*  
+   `arXiv:2606.29834`  
+   [arXiv](https://arxiv.org/abs/2606.29834)
+
 ### 2025
 
 1. **RLux: Flexible and Efficient Large-scale Reinforcement Learning via Macro-to-Micro Flow Transformation**  

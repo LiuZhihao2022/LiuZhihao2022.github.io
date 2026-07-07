@@ -41,6 +41,14 @@ lang: zh-CN
 
 *代表性论文与预印本。\* 表示通讯作者或同等贡献。*
 
+### 2026
+
+1. **STEAM: Self-Supervised Temporal Ensemble Advantage Modeling for Real-World Robot Learning**  
+   **刘志豪**, 顾秋怡, 王懿韬, 乔东明, 张一贤, 陈帅航, 石良志, 周天行, 黄泽芳, 陈康, 郭震, 张全录, 于金城, 梁小丹, 范国梁, 汪玉, 高峰, 陈新磊, 于超  
+   *arXiv 预印本 (2026)*  
+   `arXiv:2606.29834`  
+   [arXiv](https://arxiv.org/abs/2606.29834)
+
 ### 2025
 
 1. **RLux: Flexible and Efficient Large-scale Reinforcement Learning via Macro-to-Micro Flow Transformation**  
