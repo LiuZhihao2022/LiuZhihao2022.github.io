@@ -26,6 +26,8 @@ I am currently a PhD student at Institute of Automation, Chinese Academy of Scie
 
 Previously I was a research intern at Microsoft Research Asia (MSRA), where I worked on multi-agent reinforcement learning and vision-language-action models under the guidance of Xianliang Yang and Lei Song.
 
+I am now a research intern with the Qwen-VL team at Alibaba, where I work on general-purpose embodied reward models under the guidance of [Jian Guan](https://jianguanthu.github.io/) and [Shuai Bai](https://scholar.google.com/citations?user=ylhI1JsAAAAJ&hl=zh-CN).
+
 I am currently interested in research topics related to embodied intelligence, multi-agent reinforcement learning, and vision-language-action models. Email: liuzhihao2022@ia.ac.cn
 
 ---
@@ -46,7 +48,13 @@ I am currently interested in research topics related to embodied intelligence, m
 
 ### 2026
 
-1. **STEAM: Self-Supervised Temporal Ensemble Advantage Modeling for Real-World Robot Learning**  
+1. **Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents**  
+   Yixian Zhang, Huanming Zhang, Feng Gao, Xiao Li, **Zhihao Liu**, Chunyang Zhu, Jiaxing Qiu, Yuchen Yan, Jiyuan Liu, Wenhao Tang, Zhengru Fang, Yi Nie, Changxu Wei, Yu Wang, Wenbo Ding, Chao Yu  
+   *arXiv preprint (2026)*  
+   `arXiv:2607.08448`  
+   [arXiv](https://arxiv.org/abs/2607.08448)
+
+2. **STEAM: Self-Supervised Temporal Ensemble Advantage Modeling for Real-World Robot Learning**  
    **Zhihao Liu**, Qiuyi Gu, Yitao Wang, Dongming Qiao, Yixian Zhang, Shuaihang Chen, Liangzhi Shi, Tianxing Zhou, Zefang Huang, Kang Chen, Zhen Guo, Quanlu Zhang, Jincheng Yu, Xiaodan Liang, Guoliang Fan, Yu Wang, Feng Gao, Xinlei Chen, Chao Yu  
    *arXiv preprint (2026)*  
    `arXiv:2606.29834`  
@@ -107,6 +115,10 @@ I am currently interested in research topics related to embodied intelligence, m
 ---
 
 ## Experience
+
+- **Alibaba** — Research Intern, Qwen-VL Team, **Jul 2026–Present**
+
+- **Infinigence AI** — Research Intern, RLinf Team, **Jun 2025–Jun 2026**
 
 - **Microsoft Research Asia (MSRA)** — Research Intern, **Feb 2023–Jun 2024**
   - Conducted research on multi-agent reinforcement learning and vision-language-action models

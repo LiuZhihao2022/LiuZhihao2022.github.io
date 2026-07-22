@@ -23,7 +23,7 @@ lang: zh-CN
 <span style="display: inline-block; border: 1px solid #e6e6e6; border-radius: 999px; padding: 4px 12px; font-size: 12px; margin-right: 8px; background: #fafafa;">寻求实习</span>
 <span style="display: inline-block; border: 1px solid #e6e6e6; border-radius: 999px; padding: 4px 12px; font-size: 12px; background: #fafafa;">寻求合作</span>
 
-我目前是中国科学院自动化研究所博士生，导师为范国梁教授，同时在中关村学院学习与科研，导师为于超教授；我于 2022 年获得武汉大学学士学位，导师为杨文教授。此前我曾在微软亚洲研究院担任研究实习生，主要从事多智能体强化学习与视觉-语言-动作模型相关研究，并在杨贤亮与宋磊的指导下开展工作。我目前的研究兴趣包括具身智能、多智能体强化学习与视觉-语言-动作模型。
+我目前是中国科学院自动化研究所博士生，导师为范国梁教授，同时在中关村学院学习与科研，导师为于超教授；我于 2022 年获得武汉大学学士学位，导师为杨文教授。此前我曾在微软亚洲研究院担任研究实习生，主要从事多智能体强化学习与视觉-语言-动作模型相关研究，并在杨贤亮与宋磊的指导下开展工作。现在，我在阿里巴巴 Qwen-VL 组担任研究实习生，在 [Jian Guan](https://jianguanthu.github.io/) 与 [Shuai Bai](https://scholar.google.com/citations?user=ylhI1JsAAAAJ&hl=zh-CN) 的指导下从事通用具身奖励模型研究。我目前的研究兴趣包括具身智能、多智能体强化学习与视觉-语言-动作模型。
 
 ---
 
@@ -43,7 +43,13 @@ lang: zh-CN
 
 ### 2026
 
-1. **STEAM: Self-Supervised Temporal Ensemble Advantage Modeling for Real-World Robot Learning**  
+1. **Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents**  
+   Yixian Zhang, Huanming Zhang, Feng Gao, Xiao Li, **刘志豪 (Zhihao Liu)**, Chunyang Zhu, Jiaxing Qiu, Yuchen Yan, Jiyuan Liu, Wenhao Tang, Zhengru Fang, Yi Nie, Changxu Wei, Yu Wang, Wenbo Ding, Chao Yu  
+   *arXiv 预印本 (2026)*  
+   `arXiv:2607.08448`  
+   [arXiv](https://arxiv.org/abs/2607.08448)
+
+2. **STEAM: Self-Supervised Temporal Ensemble Advantage Modeling for Real-World Robot Learning**  
    **刘志豪**, 顾秋怡, 王懿韬, 乔东明, 张一贤, 陈帅航, 石良志, 周天行, 黄泽芳, 陈康, 郭震, 张全录, 于金城, 梁小丹, 范国梁, 汪玉, 高峰, 陈新磊, 于超  
    *arXiv 预印本 (2026)*  
    `arXiv:2606.29834`  
@@ -104,6 +110,10 @@ lang: zh-CN
 ---
 
 ## 经历
+
+- **阿里巴巴** — 研究实习生, Qwen-VL组, **2026年7月–至今**
+
+- **无问芯穹 (Infinigence AI)** — 研究实习生, RLinf组, **2025年6月–2026年6月**
 
 - **微软亚洲研究院 (MSRA)** — 研究实习生, **2023年2月–2024年6月**
   - 研究多智能体强化学习和视觉-语言-动作模型
