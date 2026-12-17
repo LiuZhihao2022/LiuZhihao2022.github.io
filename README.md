@@ -1,21 +1,20 @@
 # Zhihao Liu
 
-**PhD Student · Embodied Intelligence & Reinforcement Learning**
+**PhD Student · Reinforcement Learning & Embodied Artificial Intelligence**
 
 - **Affiliation**: Institute of Automation, Chinese Academy of Sciences & Zhongguancun Academy
 - **Location**: Beijing, China
 - **Email**: [liuzhihao2022@ia.ac.cn](mailto:liuzhihao2022@ia.ac.cn)
 - **Graduation**: 2027
-- **Google Scholar**: [profile](https://scholar.google.com/citations?hl=zh-CN&user=Ls5fWOIAAAAJ&view_op=list_works&gmla=AElLoL0g9bNeR7Gx5eiXZWWcecn6rVNxY75VMmY_eBSbKwqX4ZZYUm-iSvPDnIitHVX3AlAGbmnQwwTgQrNx6n8BhXQBis1VPmBXfYawcS8)
+- **Google Scholar**: [profile](https://scholar.google.com/citations?user=Ls5fWOIAAAAJ)
 
 ---
 
 ## About
 
-<span style="display: inline-block; border: 1px solid #e6e6e6; border-radius: 999px; padding: 4px 12px; font-size: 12px; margin-right: 8px; background: #fafafa;">Open to internship</span>
 <span style="display: inline-block; border: 1px solid #e6e6e6; border-radius: 999px; padding: 4px 12px; font-size: 12px; background: #fafafa;">Open to collaboration</span>
 
-I am a PhD student working on embodied intelligence and reinforcement learning, with a focus on vision-language-action modeling and multi-agent reinforcement learning. I am interested in building efficient learning systems and practical RL methods for complex interactive environments.
+I am a PhD student working on reinforcement learning and embodied artificial intelligence, with a focus on RL for VLA and robot-use agents. I am interested in building efficient learning systems and practical RL methods for complex interactive environments.
 
 ### Timeline
 
@@ -29,9 +28,10 @@ I am a PhD student working on embodied intelligence and reinforcement learning, 
 
 ### Research Areas
 
-- Embodied intelligence
-- Vision-Language-Action (VLA) models
-- Multi-agent reinforcement learning
+- Embodied Artificial Intelligence
+  - RL for VLA
+  - Robot-use Agent
+- Reinforcement Learning
 
 ---
 

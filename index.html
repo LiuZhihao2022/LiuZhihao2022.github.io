@@ -3,532 +3,604 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Zhihao Liu | Academic Homepage</title>
-  <meta name="description" content="Zhihao Liu - PhD student working on embodied intelligence and reinforcement learning." />
+  <title>Zhihao Liu | Reinforcement Learning and Embodied AI</title>
+  <meta name="description" content="Zhihao Liu (刘志豪) is a PhD student at the Institute of Automation, Chinese Academy of Sciences, working on reinforcement learning and embodied AI: RL for vision-language-action models and robot-use agents." />
   <style>
     :root{
-      --text:#2c3e50;
-      --muted:#7f8c8d;
-      --border:#dce1e6;
+      /* Colours are sampled from the viridis colormap used in the hero figure. */
+      --text:#1f1a2e;
+      --muted:#625d73;
+      --border:#e3e1ea;
       --bg:#ffffff;
-      --bg-secondary:#f8f9fa;
-      --link:#2980b9;
-      --link-hover:#1a5276;
-      --accent:#6c5ce7;
-      --accent-light:#a29bfe;
-      --research-embodied:#9b59b6;
-      --research-vla:#3498db;
-      --research-marl:#e67e22;
-      --max: 1000px;
-      --mono: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", monospace;
-      --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      --bg-secondary:#f5f4f9;
+      --link:#26708a;
+      --link-hover:#440154;
+      --accent:#fde725;
+      --research-rl:#31688e;
+      --research-vla:#1f9e89;
+      --research-agent:#6aa81f;
+      --max:1080px;
+      --serif:"Charter","Bitstream Charter","Iowan Old Style","Palatino Linotype","Noto Serif","Songti SC",Georgia,serif;
+      --sans:"Avenir Next","Segoe UI","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+      --mono:"SF Mono",Menlo,Consolas,monospace;
     }
     *{box-sizing:border-box;}
-    html{scroll-behavior:smooth;}
-    body{background:#fafbfc; color:var(--text); margin:0; padding:0; font-family:var(--sans); line-height:1.7; display:flex; justify-content:center;}
+    html{scroll-behavior:smooth; scroll-padding-top:72px; -webkit-text-size-adjust:100%;}
+    body{margin:0; background:var(--bg); color:var(--text); font-family:var(--serif); font-size:17px; line-height:1.65;}
+    a{color:var(--link); text-decoration:underline; text-decoration-color:rgba(38,112,138,.35); text-underline-offset:3px; text-decoration-thickness:1px;}
+    a:hover{color:var(--link-hover); text-decoration-color:currentColor;}
+    :focus-visible{outline:2px solid var(--link-hover); outline-offset:2px; border-radius:2px;}
+    button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer;}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
 
-    /* Subtle background pattern */
-    body::before{
-      content:'';
-      position:fixed;
-      top:0; left:0; right:0; bottom:0;
-      background:linear-gradient(135deg, #f5f7fa 0%, #fafbfc 100%);
-      z-index:-1;
-    }
+    /* Top bar */
+    .topbar{position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92); backdrop-filter:saturate(1.4) blur(8px); -webkit-backdrop-filter:saturate(1.4) blur(8px); border-bottom:1px solid var(--border);}
+    .topbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:24px; height:52px;}
+    .topbar-name{font-weight:600; font-size:17px; color:var(--text); text-decoration:none; white-space:nowrap;}
+    .topbar nav{display:flex; gap:26px; font-family:var(--sans); font-size:14px;}
+    .topbar nav a{color:var(--muted); text-decoration:none; padding:15px 0; border-bottom:2px solid transparent; white-space:nowrap;}
+    .topbar nav a:hover{color:var(--text);}
+    .topbar nav a[aria-current="true"]{color:var(--text); border-bottom-color:var(--text);}
 
-    a{color:var(--link); text-decoration:none; transition:all 0.25s ease; font-weight:500;}
-    a:hover{color:var(--link-hover);}
+    /* Hero */
+    .hero{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:72px; align-items:center; padding:72px 0 64px;}
+    h1{margin:0 0 26px; font-size:clamp(40px,5vw,60px); line-height:1.05; font-weight:600; letter-spacing:-.015em;}
+    .name-zh{display:inline-block; margin-left:14px; font-family:var(--sans); font-size:20px; font-weight:400; letter-spacing:.08em; color:var(--muted); vertical-align:middle;}
+    .lede{margin:0 0 24px; font-size:22px; line-height:1.5; max-width:31em;}
+    .hero-meta{margin:0 0 22px; font-family:var(--sans); font-size:14.5px; line-height:1.7; color:var(--muted);}
+    .hero-links{display:flex; flex-wrap:wrap; gap:8px 22px; margin:0; padding:0; list-style:none; font-family:var(--sans); font-size:15px;}
+    .portrait{display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 20%; border-radius:6px; background:var(--bg-secondary);}
 
-    .wrap{max-width:1400px; margin:0 auto; padding:48px 32px 80px; display:grid; grid-template-columns:320px 1fr; gap:56px; align-items:start;}
+    /* Sections */
+    section{padding:52px 0 8px; border-top:1px solid var(--border);}
+    h2{margin:0 0 26px; font-size:30px; line-height:1.2; font-weight:600; letter-spacing:-.01em;}
+    .prose{max-width:42em;}
+    .prose p{margin:0 0 16px;}
 
-    /* Sidebar Styles */
-    .sidebar{position:sticky; top:48px; align-self:start;}
-    .sidebar-card{
-      background:var(--bg);
-      border:1px solid var(--border);
-      border-radius:16px;
-      padding:32px 28px;
-      box-shadow:0 2px 8px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
-      transition:box-shadow 0.3s ease;
-    }
-    .sidebar-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.06);}
-    .sidebar-avatar{
-      width:130px; height:130px; border-radius:50%;
-      margin:0 auto 24px; overflow:hidden;
-      background:linear-gradient(135deg, var(--bg-secondary), #e8eaed);
-      border:4px solid var(--bg);
-      box-shadow:0 4px 12px rgba(0,0,0,0.08);
-      transition:transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .sidebar-avatar:hover{transform:scale(1.05); box-shadow:0 6px 20px rgba(108, 92, 231, 0.15);}
-    .sidebar-avatar img{width:100%; height:100%; object-fit:cover;}
+    /* Research */
+    .research{display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:56px; align-items:start; padding-bottom:36px;}
+    .research h3{margin:0 0 10px; font-size:22px; line-height:1.3; font-weight:600;}
+    .research p{margin:0 0 14px;}
+    .thread{margin:18px 0 0; padding:2px 0 2px 18px; border-left:3px solid var(--research-vla);}
+    .thread.agent{border-left-color:var(--research-agent);}
+    .area-rl{padding-left:18px; border-left:3px solid var(--research-rl);}
+    .thread h4{margin:0 0 4px; font-size:17.5px; font-weight:600;}
+    .thread p{margin:0; font-size:16px;}
 
-    .sidebar-name{text-align:center; margin:0 0 10px; font-size:26px; font-weight:700; color:var(--text); letter-spacing:-0.3px;}
-    .sidebar-subtitle{text-align:center; color:var(--muted); margin:0 0 20px; font-size:15px; line-height:1.6;}
-    .sidebar-meta{font-size:13px; color:var(--muted); margin:0 0 24px; line-height:1.8; padding-bottom:20px; border-bottom:1px solid var(--border);}
-    .sidebar-meta div{margin:8px 0;}
-    .sidebar-meta a{color:var(--link);}
+    /* Publications */
+    .pub-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:10px 24px; margin:0 0 4px;}
+    .pub-head h2{margin:0;}
+    .views{display:inline-flex; border:1px solid var(--border); border-radius:999px; padding:3px; font-family:var(--sans); font-size:13.5px;}
+    .views button{padding:5px 14px; border-radius:999px; color:var(--muted);}
+    .views button:hover{color:var(--text);}
+    .views button[aria-pressed="true"]{background:var(--text); color:#fff;}
+    .pub-note{margin:6px 0 0; font-family:var(--sans); font-size:13px; color:var(--muted);}
+    #pubs{padding-bottom:28px;}
+    .group-head{margin:38px 0 0; padding-bottom:10px; border-bottom:1px solid var(--text); font-size:21px; font-weight:600; display:flex; align-items:baseline; gap:10px;}
+    .group-head span{font-family:var(--sans); font-size:13px; font-weight:400; color:var(--muted);}
+    .pub{display:grid; grid-template-columns:260px minmax(0,1fr); gap:28px; padding:24px 0; border-bottom:1px solid var(--border); scroll-margin-top:72px;}
+    .pub-fig{display:block; align-self:start; border:1px solid var(--border); border-radius:4px; background:#fff; padding:6px; line-height:0;}
+    .pub-fig img{display:block; width:100%; height:auto; max-height:210px; object-fit:contain;}
+    .pub-fig:hover{border-color:var(--text);}
+    .pub-title{margin:0 0 6px; font-size:19px; line-height:1.35; font-weight:600;}
+    .pub-title a{color:var(--text); text-decoration:none;}
+    .pub-title a:hover{color:var(--link-hover); text-decoration:underline; text-decoration-thickness:1px;}
+    .pub-authors{margin:0 0 4px; font-family:var(--sans); font-size:14.5px; line-height:1.6; color:var(--muted);}
+    .pub-author-highlight{color:var(--text); font-weight:600; background:linear-gradient(transparent 58%, rgba(253,231,37,.75) 58%); padding:0 1px;}
+    .pub-venue{margin:0 0 8px; font-family:var(--sans); font-size:14px; font-weight:700; color:var(--text);}
+    .pub-venue.preprint{font-weight:500; color:var(--muted);}
+    .pub-abs{margin:0 0 8px; font-size:15.5px; line-height:1.6; max-width:46em;}
+    .pub-abs.clamp{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden;}
+    .pub-links{display:flex; flex-wrap:wrap; gap:4px 16px; margin:0; font-family:var(--sans); font-size:13.5px;}
+    .textbtn{font-family:var(--sans); font-size:13.5px; color:var(--link); text-decoration:underline; text-decoration-color:rgba(38,112,138,.35); text-underline-offset:3px;}
+    .textbtn:hover, .textbtn[aria-expanded="true"]{color:var(--link-hover); text-decoration-color:currentColor;}
+    .pub-bib{position:relative; margin:12px 0 2px; background:var(--bg-secondary); border-radius:4px; max-width:46em;}
+    .pub-bib pre{margin:0; padding:12px 16px; overflow-x:auto; font-family:var(--mono); font-size:12.5px; line-height:1.55; color:var(--text);}
+    .pub-bib .textbtn{position:absolute; top:8px; right:12px; background:var(--bg-secondary); padding:0 4px;}
 
-    .sidebar-nav{display:flex; flex-direction:column; gap:8px;}
-    .sidebar-nav a{
-      padding:11px 16px; border-radius:10px; font-size:14px;
-      color:var(--text); transition:all 0.25s ease;
-      font-weight:500; border:1px solid transparent;
-    }
-    .sidebar-nav a:hover{background:var(--bg-secondary); color:var(--link); transform:translateX(4px);}
-    .sidebar-nav a.active{background:linear-gradient(135deg, var(--accent-light), var(--accent)); color:#fff; font-weight:600;}
+    /* Experience */
+    .cv{list-style:none; margin:0 0 30px; padding:0;}
+    .cv li{display:grid; grid-template-columns:168px 56px minmax(0,1fr); gap:20px; align-items:center; padding:16px 0; border-top:1px solid var(--border);}
+    .cv-when{font-family:var(--sans); font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums;}
+    .cv-logo{width:56px; height:44px; display:flex; align-items:center; justify-content:center;}
+    .cv-logo img, .cv-logo svg{max-width:100%; max-height:100%; object-fit:contain;}
+    .cv-what b{font-weight:600;}
+    .cv-what span{display:block; font-family:var(--sans); font-size:14.5px; color:var(--muted); line-height:1.55;}
+    .cv-head{margin:26px 0 10px; font-size:19px; font-weight:600;}
 
-    .sidebar-lang-switch{margin-top:20px; padding-top:20px; border-top:1px solid var(--border);}
+    footer{border-top:1px solid var(--border); padding:26px 0 48px; font-family:var(--sans); font-size:13px; color:var(--muted);}
+    footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
 
-    /* Social Icons */
-    .social-icons{
-      display:flex; justify-content:center; gap:16px; margin:0 0 20px; padding-bottom:16px; border-bottom:1px solid var(--border);
-    }
-    .social-icon{
-      width:44px; height:44px; border-radius:12px;
-      display:flex; align-items:center; justify-content:center;
-      background:var(--bg-secondary);
-      border:1px solid var(--border);
-      transition:all 0.3s ease;
-      color:var(--text);
-    }
-    .social-icon:hover{
-      background:var(--accent);
-      border-color:var(--accent);
-      color:#fff;
-      transform:translateY(-3px);
-      box-shadow:0 6px 16px rgba(108, 92, 231, 0.25);
-    }
-    .social-icon svg{width:20px; height:20px; fill:currentColor;}
+    .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
 
-    /* Content Area */
-    .content{max-width:var(--max);}
-
-    /* Section Styles */
-    section{margin:40px 0 0;}
-    h2{
-      font-size:28px; margin:0 0 20px; font-weight:700; color:var(--text);
-      position:relative; padding-bottom:12px;
-      border-bottom:2px solid var(--border);
+    @media (max-width:900px){
+      .hero{grid-template-columns:minmax(0,1fr) 200px; gap:36px; padding:48px 0 44px;}
+      .research{grid-template-columns:1fr; gap:34px;}
+      .pub{grid-template-columns:200px minmax(0,1fr); gap:22px;}
     }
-    h2::after{
-      content:''; position:absolute; bottom:-2px; left:0;
-      width:60px; height:2px;
-      background:linear-gradient(90deg, var(--accent), var(--research-embodied));
-      border-radius:1px;
+    @media (max-width:640px){
+      body{font-size:16.5px;}
+      .wrap{padding:0 20px;}
+      .topbar nav{gap:16px; font-size:13.5px;}
+      .topbar-name{display:none;}
+      .hero{grid-template-columns:1fr; gap:28px;}
+      .portrait{width:150px; aspect-ratio:1; border-radius:50%; order:-1;}
+      .name-zh{display:block; margin:10px 0 0;}
+      .lede{font-size:19px;}
+      .pub{grid-template-columns:1fr; gap:14px;}
+      .pub-fig{max-width:420px;}
+      .pub-fig:empty{display:none;}
+      .cv li{grid-template-columns:44px minmax(0,1fr); gap:6px 14px;}
+      .cv-when{grid-column:1 / -1;}
+      .cv-logo{width:44px; height:36px;}
     }
-
-    /* Card Styles */
-    .card{
-      border:1px solid var(--border); border-radius:12px; padding:28px;
-      background:var(--bg); margin-top:20px;
-      box-shadow:0 1px 4px rgba(0,0,0,0.04);
-      transition:box-shadow 0.3s ease;
-    }
-    .card:hover{box-shadow:0 4px 12px rgba(0,0,0,0.06);}
-
-    /* Research Areas */
-    .research-grid{display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-top:20px;}
-    .research-item{
-      border:1px solid var(--border); border-radius:12px; padding:24px;
-      background:var(--bg);
-      transition:all 0.3s ease;
-      position:relative;
-      overflow:hidden;
-    }
-    .research-item::before{
-      content:''; position:absolute; top:0; left:0; right:0; height:3px;
-      background:linear-gradient(90deg, var(--accent), var(--research-embodied));
-      opacity:0; transition:opacity 0.3s ease;
-    }
-    .research-item:hover{transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,0.08); border-color:var(--accent-light);}
-    .research-item:hover::before{opacity:1;}
-    .research-item h3{margin:0 0 10px; font-size:18px; font-weight:700; display:flex; align-items:center; gap:10px;}
-    .research-item.embodied h3{color:var(--research-embodied);}
-    .research-item.vla h3{color:var(--research-vla);}
-    .research-item.marl h3{color:var(--research-marl);}
-    .research-item p{margin:10px 0; font-size:14px; color:var(--muted); line-height:1.7;}
-    .research-badge{
-      display:inline-block; padding:5px 14px; border-radius:20px; font-size:11px;
-      font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-top:12px;
-      background:var(--accent); color:#fff;
-    }
-    .research-item.embodied .research-badge{background:var(--research-embodied);}
-    .research-item.vla .research-badge{background:var(--research-vla);}
-    .research-item.marl .research-badge{background:var(--research-marl);}
-
-    /* Research Highlight */
-    .research-highlight{
-      display:inline-block; padding:3px 10px; border-radius:6px; font-weight:600;
-      background:linear-gradient(135deg, rgba(108, 92, 231, 0.1), rgba(108, 92, 231, 0.05));
-      color:var(--accent);
-    }
-
-    /* Publication Styles */
-    .pub{
-      margin:20px 0; padding:20px; border:1px solid var(--border); border-radius:12px;
-      background:var(--bg);
-      transition:all 0.3s ease;
-      position:relative;
-      overflow:hidden;
-    }
-    .pub::before{
-      content:''; position:absolute; top:0; left:0; width:3px; height:100%;
-      background:linear-gradient(180deg, var(--accent), var(--research-embodied));
-      opacity:0; transition:opacity 0.3s ease;
-    }
-    .pub:hover{border-color:var(--accent-light); box-shadow:0 4px 16px rgba(108, 92, 231, 0.1); transform:translateX(6px);}
-    .pub:hover::before{opacity:1;}
-    .pub .title{font-weight:700; margin-bottom:10px; font-size:16px; line-height:1.5;}
-    .pub .title a{color:var(--text);}
-    .pub .title a:hover{color:var(--link);}
-    .pub .authors{color:var(--muted); font-size:14px; margin:10px 0; line-height:1.8;}
-    .pub .venue{color:var(--muted); font-size:13px; margin:8px 0; font-style:italic;}
-    .pub .links{margin-top:14px; font-size:13px; display:flex; flex-wrap:wrap; gap:10px;}
-    .pub .links a{
-      padding:7px 14px; background:var(--bg-secondary); border-radius:8px;
-      font-weight:600; transition:all 0.25s ease; border:1px solid var(--border);
-    }
-    .pub .links a:hover{background:var(--accent); color:#fff; border-color:var(--accent); transform:translateY(-2px); box-shadow:0 4px 12px rgba(108, 92, 231, 0.2);}
-
-    /* Collapsible Year Sections */
-    .year-section{margin-bottom:28px;}
-    .year-header{
-      display:flex; align-items:center; justify-content:space-between;
-      padding:14px 20px; background:linear-gradient(135deg, var(--bg), var(--bg-secondary));
-      border:1px solid var(--border); border-radius:10px; cursor:pointer;
-      font-size:16px; font-weight:700; margin-bottom:16px;
-      color:var(--text); transition:all 0.3s ease;
-    }
-    .year-header:hover{background:var(--bg-secondary); border-color:var(--accent-light); transform:translateX(4px);}
-    .year-icon{transition:transform 0.3s ease; font-size:14px; margin-left:10px; color:var(--muted);}
-    .year-header.active .year-icon{transform:rotate(180deg);}
-    .year-papers{max-height:2000px; overflow:hidden; transition:max-height 0.4s ease, opacity 0.3s ease; opacity:1;}
-    .year-papers.collapsed{max-height:0; opacity:0; margin:0;}
-    .pub-author-highlight{font-weight:700; background:linear-gradient(135deg, rgba(108, 92, 231, 0.1), rgba(108, 92, 231, 0.05)); padding:2px 8px; border-radius:4px; color:var(--text);}
-
-    /* Utility Classes */
-    .pill{
-      display:inline-block; border:1px solid var(--border); border-radius:24px;
-      padding:6px 16px; font-size:12px; color:var(--muted); margin-right:10px; margin-bottom:10px;
-      background:var(--bg); font-weight:600; transition:all 0.3s ease;
-    }
-    .pill:hover{background:linear-gradient(135deg, var(--accent-light), var(--accent)); color:#fff; border-color:var(--accent); transform:translateY(-2px); box-shadow:0 4px 12px rgba(108, 92, 231, 0.2);}
-    .k{font-family:var(--mono); font-size:11px; color:var(--muted); font-weight:700;}
-    ul{margin:16px 0 0 24px; padding-left:0;}
-    li{margin:10px 0; line-height:1.8;}
-    .note{font-size:14px; color:var(--muted); font-style:italic; line-height:1.7;}
-
-    /* Footer */
-    footer{
-      margin-top:80px; padding-top:32px; border-top:1px solid var(--border);
-      color:var(--muted); font-size:13px; text-align:center;
-    }
-
-    /* Responsive */
-    @media (max-width:1100px){
-      .wrap{grid-template-columns:1fr; gap:32px; padding:32px 24px 60px;}
-      .sidebar{position:static;}
-      .sidebar-card{padding:24px 20px;}
-      .sidebar-nav{flex-direction:row; flex-wrap:wrap; gap:10px;}
-      .sidebar-lang-switch{margin-top:16px; padding-top:16px;}
-      .research-grid{grid-template-columns:1fr;}
-    }
-    @media (max-width:680px){
-      .sidebar-nav{flex-direction:column; gap:6px;}
-      .sidebar-nav a{text-align:center; transform:none !important;}
-      .sidebar-nav a:hover{transform:none;}
-      .social-icons{gap:12px;}
-      .social-icon{width:40px; height:40px;}
-      h2{font-size:24px;}
-    }
+    @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
   </style>
 </head>
 
 <body>
-  <div class="wrap">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="topbar-name" href="#top">Zhihao Liu</a>
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-card">
-        <div class="sidebar-avatar">
-          <img src="avatar.jpg" alt="Zhihao Liu" onerror="this.style.display='none'; this.parentElement.innerHTML='Photo';" />
-        </div>
+  <main class="wrap" id="top">
 
-        <h2 class="sidebar-name">Zhihao Liu</h2>
-        <p class="sidebar-subtitle">
-          PhD Student · <span class="research-highlight">Embodied AI</span> & RL
+    <!-- Hero -->
+    <div class="hero">
+      <div>
+        <h1>Zhihao Liu<span class="name-zh" lang="zh-CN">刘志豪</span></h1>
+        <p class="lede">I study how robots can learn from their own experience, combining reinforcement learning with vision-language-action models and robot-use agents. My goal is general-purpose intelligence in the physical world.</p>
+        <p class="hero-meta">
+          PhD student, Institute of Automation, Chinese Academy of Sciences<br />
+          Beijing, China. Graduating in 2027.
         </p>
-
-        <div class="sidebar-meta">
-          <div><span class="k">Affiliation</span>: Institute of Automation, CAS</div>
-          <div><span class="k">Location</span>: Beijing, China</div>
-          <div><span class="k">Email</span>: <a href="mailto:liuzhihao2022@ia.ac.cn">liuzhihao2022@ia.ac.cn</a></div>
-          <div><span class="k">Graduation</span>: 2027</div>
-        </div>
-
-        <!-- Social Icons -->
-        <div class="social-icons">
-          <a href="mailto:liuzhihao2022@ia.ac.cn" class="social-icon" aria-label="Email" title="Email">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-            </svg>
-          </a>
-          <a href="https://scholar.google.com/citations?hl=zh-CN&user=Ls5fWOIAAAAJ&view_op=list_works&gmla=AElLoL0g9bNeR7Gx5eiXZWWcecn6rVNxY75VMmY_eBSbKwqX4ZZYUm-iSvPDnIitHVX3AlAGbmnQwwTgQrNx6n8BhXQBis1VPmBXfYawcS8" target="_blank" class="social-icon" aria-label="Google Scholar" title="Google Scholar" style="color:#4285F4;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="fill:#4285F4;">
-              <path d="M256 411.12L0 202.667 256 0l256 202.667z"/>
-              <circle cx="256" cy="362.667" r="149.333" style="fill:#4285F4;"/>
-              <path d="M121.037 298.667c23.968-50.453 75.392-85.334 134.963-85.334s110.995 34.881 134.963 85.334H121.037z" style="fill:#fff;"/>
-            </svg>
-          </a>
-          <a href="https://github.com/LiuZhihao2022" target="_blank" class="social-icon" aria-label="GitHub" title="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-          </a>
-        </div>
-
-        <nav class="sidebar-nav">
-          <a href="#about">About</a>
-          <a href="#research">Research</a>
-          <a href="#publications">Publications</a>
-          <a href="#experience">Experience</a>
-        </nav>
+        <ul class="hero-links">
+          <li><a href="mailto:liuzhihao2022@ia.ac.cn">liuzhihao2022@ia.ac.cn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=Ls5fWOIAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://github.com/LiuZhihao2022" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
       </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="content">
+      <img class="portrait" src="avatar_md.jpg" alt="Portrait of Zhihao Liu" width="300" height="375" onerror="this.remove()" />
+    </div>
 
     <!-- About -->
     <section id="about">
-      <h2>About Me</h2>
-      <div class="card">
-        <p style="margin:0 0 20px;">
-          <span class="pill">Open to internship</span>
-          <span class="pill">Open to collaboration</span>
+      <h2>About</h2>
+      <div class="prose">
+        <p>
+          I am a PhD student at the <strong>Institute of Automation, Chinese Academy of Sciences</strong>, advised by <a href="https://ia.cas.cn/rcdw/yjy/202404/t20240422_7129799.html" target="_blank" rel="noopener">Prof. Guoliang Fan</a>, and jointly trained at <strong>Zhongguancun Academy</strong> in Beijing under the supervision of <a href="https://nicsefc.ee.tsinghua.edu.cn/people/ChaoYu" target="_blank" rel="noopener">Prof. Chao Yu</a>. I obtained my B.Eng. from Wuhan University in 2022, advised by <a href="https://jszy.whu.edu.cn/yangwen" target="_blank" rel="noopener">Prof. Wen Yang</a>.
         </p>
-
-        <p style="margin:0 0 18px; font-size:15px; line-height:1.8;">
-          I am currently a PhD student at <strong>Institute of Automation, Chinese Academy of Sciences</strong>, advised by <a href="https://ia.cas.cn/rcdw/yjy/202404/t20240422_7129799.html" target="_blank">Prof. Guoliang Fan</a>. I obtained my B.Eng. (2022) at Wuhan University, advised by <a href="http://eis.whu.edu.cn/index/szdwDetail?rsh=00200590&newskind_id=20160320222026165YIdDsQIbgNtoE" target="_blank">Prof. Wen Yang</a>. Currently, I am jointly trained at <strong>Zhongguancun Academy</strong> in Beijing under the supervision of <a href="https://nicsefc.ee.tsinghua.edu.cn/people/ChaoYu" target="_blank">Prof. Chao Yu</a>, and collaborating with <strong>Infinigence AI</strong> on developing and maintaining the <a href="https://github.com/RLinf/RLinf" target="_blank">RLinf framework</a>.
+        <p>
+          I am now a research intern with the <strong>Qwen-VL team at Alibaba</strong>, where I work on general-purpose embodied reward models under the guidance of <a href="https://jianguanthu.github.io/" target="_blank" rel="noopener">Jian Guan</a> and <a href="https://scholar.google.com/citations?user=ylhI1JsAAAAJ&hl=zh-CN" target="_blank" rel="noopener">Shuai Bai</a>. Before that I worked with <strong>Infinigence AI</strong> on developing and maintaining the <a href="https://github.com/RLinf/RLinf" target="_blank" rel="noopener">RLinf framework</a>, and was a research intern at <strong>Microsoft Research Asia</strong>, working on multi-agent reinforcement learning with <a href="https://www.microsoft.com/en-us/research/people/xianya/" target="_blank" rel="noopener">Xianliang Yang</a> and <a href="https://www.microsoft.com/en-us/research/people/lesong/" target="_blank" rel="noopener">Lei Song</a>.
         </p>
-
-        <p style="margin:0 0 18px; font-size:15px; line-height:1.8;">
-          Previously I was a research intern at <strong>Microsoft Research Asia (MSRA)</strong>, where I worked on multi-agent reinforcement learning under the guidance of mentor <a href="https://www.microsoft.com/en-us/research/people/xianya/" target="_blank">Xianliang Yang</a> and <a href="https://www.microsoft.com/en-us/research/people/lesong/" target="_blank">Lei Song</a>.
-        </p>
-
-        <p style="margin:0 0 18px; font-size:15px; line-height:1.8;">
-          I am now a research intern with the <strong>Qwen-VL team at Alibaba</strong>, where I work on general-purpose embodied reward models under the guidance of <a href="https://jianguanthu.github.io/" target="_blank">Jian Guan</a> and <a href="https://scholar.google.com/citations?user=ylhI1JsAAAAJ&hl=zh-CN" target="_blank">Shuai Bai</a>.
-        </p>
-
-        <p style="margin:0 0 18px; font-size:15px; line-height:1.8;">
-          My current research interests include <span class="research-highlight">embodied intelligence</span>, <span class="research-highlight">multi-agent reinforcement learning</span>, and <span class="research-highlight">LLM for RL</span>.
-        </p>
+        <p>I am open to collaboration. Email is the best way to reach me.</p>
       </div>
     </section>
 
     <!-- Research -->
     <section id="research">
-      <h2>Research Focus</h2>
-      <div class="research-grid">
-        <div class="research-item embodied">
-          <h3>Embodied Intelligence</h3>
-          <p>Building intelligent agents that interact with physical environments through perception, reasoning, and action.</p>
-          <span class="research-badge">Primary Focus</span>
+      <h2>Research</h2>
+      <div class="research">
+        <div>
+          <h3>Embodied Artificial Intelligence</h3>
+          <p>Getting robot foundation models to improve from their own experience, and to be driven reliably by higher-level agents.</p>
+          <div class="thread">
+            <h4>RL for VLA</h4>
+            <p>Reinforcement learning for vision-language-action models, in simulation and on real robots, including the advantage signals that tell good progress from stalls and failures.</p>
+          </div>
+          <div class="thread agent">
+            <h4>Robot-use Agent</h4>
+            <p>Agents that call a frozen VLA as a retryable tool and compose it with analytic primitives, so a pretrained policy can be steered beyond the trajectories it was trained on.</p>
+          </div>
         </div>
-
-        <div class="research-item vla">
-          <h3>LLM for RL</h3>
-          <p>Leveraging large language models to enhance reinforcement learning through semantic understanding, reasoning, and decision-making.</p>
-          <span class="research-badge">Active Research</span>
-        </div>
-
-        <div class="research-item marl">
-          <h3>Multi-Agent RL</h3>
-          <p>Designing efficient algorithms for cooperative and competitive multi-agent reinforcement learning scenarios.</p>
-          <span class="research-badge">Core Expertise</span>
+        <div class="area-rl">
+          <h3>Reinforcement Learning</h3>
+          <p>Algorithms and systems for learning from interaction: offline RL, multi-agent RL, and the infrastructure that makes large-scale RL training fast.</p>
         </div>
       </div>
     </section>
 
     <!-- Publications -->
     <section id="publications">
-      <h2>Publications</h2>
-      <!-- 2026 -->
-      <div class="year-section">
-        <div class="year-header" onclick="toggleYear(this)">
-          <span>2026</span>
-          <span class="year-icon">▼</span>
-        </div>
-        <div class="year-papers">
-          <div class="pub">
-            <div class="title"><a href="https://arxiv.org/abs/2607.08448" target="_blank">Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents</a></div>
-            <div class="authors">Yixian Zhang, Huanming Zhang, Feng Gao, Xiao Li, <span class="pub-author-highlight">Zhihao Liu</span>, Chunyang Zhu, Jiaxing Qiu, Yuchen Yan, Jiyuan Liu, Wenhao Tang, Zhengru Fang, Yi Nie, Changxu Wei, Yu Wang, Wenbo Ding, Chao Yu</div>
-            <div class="venue">arXiv preprint</div>
-          </div>
-
-          <div class="pub">
-            <div class="title"><a href="https://arxiv.org/abs/2606.29834" target="_blank">STEAM: Self-Supervised Temporal Ensemble Advantage Modeling for Real-World Robot Learning</a></div>
-            <div class="authors"><span class="pub-author-highlight">Zhihao Liu</span>, Qiuyi Gu, Yitao Wang, Dongming Qiao, Yixian Zhang, Shuaihang Chen, Liangzhi Shi, Tianxing Zhou, Zefang Huang, Kang Chen, Zhen Guo, Quanlu Zhang, Jincheng Yu, Xiaodan Liang, Guoliang Fan, Yu Wang, Feng Gao, Xinlei Chen, Chao Yu</div>
-            <div class="venue">arXiv preprint</div>
-          </div>
-
-          <div class="pub">
-            <div class="title"><a href="https://openreview.net/pdf?id=7vpehpWnnY" target="_blank">Peak-Return Greedy Slicing: Subtrajectory Selection for Transformer-based Offline RL</a></div>
-            <div class="authors">Zhiwei Xu, Miduo Cui, Dapeng Li, <span class="pub-author-highlight">Zhihao Liu</span>, Haifeng Zhang, Hangyu Mao, Guoliang Fan, Bin Zhang</div>
-            <div class="venue">ICLR 2026</div>
-          </div>
+      <div class="pub-head">
+        <h2>Publications</h2>
+        <div class="views" role="group" aria-label="Group publications">
+          <button type="button" data-view="year" aria-pressed="true">By year</button>
+          <button type="button" data-view="topic" aria-pressed="false">By topic</button>
         </div>
       </div>
+      <p class="pub-note">* Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=Ls5fWOIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
-      <!-- 2025 -->
-      <div class="year-section">
-        <div class="year-header" onclick="toggleYear(this)">
-          <span>2025</span>
-          <span class="year-icon">▼</span>
-        </div>
-        <div class="year-papers">
-          <div class="pub">
-            <div class="title"><a href="https://arxiv.org/abs/2509.15965" target="_blank">RLux: Flexible and Efficient Large-scale Reinforcement Learning via Macro-to-Micro Flow Transformation</a></div>
-            <div class="authors">Chao Yu, Yuanqing Wang, Zhen Guo, Hao Lin, Si Xu, Hongzhi Zang, Quanlu Zhang, Yongji Wu, Chunyang Zhu, Junhao Hu, et al.</div>
-            <div class="venue">OSDI 2026</div>
-          </div>
+      <div id="pubs">
+        <h3 class="group-head">2026<span>3 papers</span></h3>
 
-          <div class="pub">
-            <div class="title"><a href="https://arxiv.org/abs/2510.25889" target="_blank">π<sub>RL</sub>: Online RL Fine-tuning for Flow-based Vision-Language-Action Models</a></div>
-            <div class="authors">Kang Chen, <span class="pub-author-highlight">Zhihao Liu*</span>, Tonghe Zhang, Zhen Guo, Si Xu, Hao Lin, Hongzhi Zang, Xiang Li, Quanlu Zhang, Zhaofei Yu, et al.</div>
-            <div class="venue">arXiv preprint · <span style="font-size:12px;">* Equal contribution</span></div>
+        <article class="pub" id="p-harness" data-year="2026" data-topic="agent">
+          <a class="pub-fig" href="images/pubs/harness.jpg" target="_blank" rel="noopener"><img src="images/pubs/harness.jpg" alt="Figure from the paper: Harness VLA" loading="lazy" /></a>
+          <div>
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2607.08448" target="_blank" rel="noopener">Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents</a></h4>
+            <p class="pub-authors"><span class="au-short">Yixian Zhang*, Huanming Zhang*, Feng Gao, …, <span class="pub-author-highlight">Zhihao Liu</span>, …, Chao Yu <button type="button" class="textbtn" data-authors="1">all 17 authors</button></span><span class="au-full" hidden>Yixian Zhang*, Huanming Zhang*, Feng Gao, Xiao Li, <span class="pub-author-highlight">Zhihao Liu</span>, Yi Nie, Chunyang Zhu, Jiaxing Qiu, Yuchen Yan, Jiyuan Liu, Wenhao Tang, Jiaji Rao, Zhengru Fang, Changxu Wei, Yu Wang, Wenbo Ding, Chao Yu</span></p>
+            <p class="pub-venue">ICLR 2027</p>
+            <p class="pub-abs clamp" id="abs-harness">Language-conditioned manipulation requires both precise contact-rich control and robust reasoning over language, scenes, and long horizons. End-to-end Vision-Language-Action (VLA) models provide strong local visuomotor skills, but they are trained on in-distribution task trajectories and often fail under deployment perturbations such as semantic retargeting, goal re-binding, spatial-layout shifts, and unstable local contacts. LLM coding agents provide complementary semantic and compositional reasoning, but purely analytic primitives struggle with irregular grasping, constrained placement, and articulated-object interaction. We present Harness VLA, a memory-augmented agentic framework that exposes a frozen VLA as a retryable contact-rich primitive and composes it with a small fixed library of analytic primitives for grounding, staging, transport, navigation, and release. Rather than expanding the skill library, the harness learns the operating range of these fixed primitives from task-specific execution traces, global success rules, and failure models. By lifting semantic re-grounding, non-contact execution, and VLA re-staging to the planner while reserving the frozen VLA for local contact-rich phases, Harness VLA extends pretrained VLAs beyond their original trajectory distribution without finetuning. Across perturbed tabletop, household kitchen, and clean-to-randomized bimanual manipulation, Harness VLA improves over the strongest relevant baselines by 38.6 and 25.4 percentage points on LIBERO-Pro and RoboCasa365, respectively, and reaches 58.4% on RoboTwin C2R. Real-world demonstrations on dual-Franka robots further show target redirection, grasp recovery, and new task compositions with the same frozen VLA. Code is available at https://github.com/RLinf/RPent.</p>
+            <p class="pub-links">
+              <button type="button" class="textbtn" data-abs="abs-harness" aria-expanded="false" aria-controls="abs-harness">Full abstract</button>
+              <a href="https://arxiv.org/abs/2607.08448" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://harnessvla.github.io/" target="_blank" rel="noopener">Project page</a>
+              <a href="https://github.com/RLinf/RPent" target="_blank" rel="noopener">Code</a>
+              <button type="button" class="textbtn" data-toggle="bib-harness" aria-expanded="false" aria-controls="bib-harness">BibTeX</button>
+            </p>
+            <div class="pub-bib" id="bib-harness" hidden><button type="button" class="textbtn" data-copy="bibtext-harness">Copy</button><pre id="bibtext-harness">@article{zhang2026harness,
+  title     = {{Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents}},
+  author    = {Yixian Zhang and Huanming Zhang and Feng Gao and Xiao Li and Zhihao Liu and Yi Nie and Chunyang Zhu and Jiaxing Qiu and Yuchen Yan and Jiyuan Liu and Wenhao Tang and Jiaji Rao and Zhengru Fang and Changxu Wei and Yu Wang and Wenbo Ding and Chao Yu},
+  journal   = {arXiv preprint arXiv:2607.08448},
+  year      = {2026}
+}</pre></div>
           </div>
+        </article>
 
-          <div class="pub">
-            <div class="title"><a href="https://arxiv.org/abs/2510.06710" target="_blank">RLux-VLA: A Unified and Efficient Framework for Reinforcement Learning of Vision-Language-Action Models</a></div>
-            <div class="authors">Hongzhi Zang, Mingjie Wei, Si Xu, Yongji Wu, Zhen Guo, Yuanqing Wang, Hao Lin, Liangzhi Shi, Yuqing Xie, Zhexuan Xu, <span class="pub-author-highlight">Zhihao Liu</span>, et al.</div>
-            <div class="venue">RSS 2026</div>
+        <article class="pub" id="p-steam" data-year="2026" data-topic="vla">
+          <a class="pub-fig" href="images/pubs/steam.jpg" target="_blank" rel="noopener"><img src="images/pubs/steam.jpg" alt="Figure from the paper: STEAM" loading="lazy" /></a>
+          <div>
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2606.29834" target="_blank" rel="noopener">STEAM: Self-Supervised Temporal Ensemble Advantage Modeling for Real-World Robot Learning</a></h4>
+            <p class="pub-authors"><span class="au-short"><span class="pub-author-highlight">Zhihao Liu</span>, Qiuyi Gu, Yitao Wang, …, Chao Yu <button type="button" class="textbtn" data-authors="1">all 19 authors</button></span><span class="au-full" hidden><span class="pub-author-highlight">Zhihao Liu</span>, Qiuyi Gu, Yitao Wang, Dongming Qiao, Yixian Zhang, Shuaihang Chen, Liangzhi Shi, Tianxing Zhou, Zefang Huang, Kang Chen, Zhen Guo, Quanlu Zhang, Jincheng Yu, Xiaodan Liang, Guoliang Fan, Yu Wang, Feng Gao, Xinlei Chen, Chao Yu</span></p>
+            <p class="pub-venue">ICLR 2027</p>
+            <p class="pub-abs clamp" id="abs-steam">Real-world robot learning increasingly relies on heterogeneous data, but demonstrations and rollouts often mix useful progress with stalls, corrections, and suboptimal behavior. Effective policy learning therefore requires frame-level advantages that distinguish reliable local progress from failures and regressions. We propose Self-supervised Temporal Ensemble Advantage Modeling (STEAM), a label-free method that learns such advantages from expert demonstrations. STEAM trains an ensemble of temporal-offset predictors on frame pairs within expert trajectories, using the normalized temporal offset between two frames as a self-supervised signal. Each predictor maps a frame pair to a distribution over temporal offsets, which is converted into a scalar advantage. STEAM then takes the minimum advantage across the ensemble to score mixed-quality rollout data conservatively. Across real-world bimanual towel folding, chip checkout, table clearing, and cola restocking tasks, STEAM identifies stalls, failures, and recoveries. When combined with CFGRL, STEAM achieves the highest policy success rate on all four tasks, averaging 83.5% against 58.8% for the best baseline. Project page: https://rlinf.github.io/steam/.</p>
+            <p class="pub-links">
+              <button type="button" class="textbtn" data-abs="abs-steam" aria-expanded="false" aria-controls="abs-steam">Full abstract</button>
+              <a href="https://arxiv.org/abs/2606.29834" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://rlinf.github.io/steam/" target="_blank" rel="noopener">Project page</a>
+              <button type="button" class="textbtn" data-toggle="bib-steam" aria-expanded="false" aria-controls="bib-steam">BibTeX</button>
+            </p>
+            <div class="pub-bib" id="bib-steam" hidden><button type="button" class="textbtn" data-copy="bibtext-steam">Copy</button><pre id="bibtext-steam">@article{liu2026steam,
+  title     = {{STEAM: Self-Supervised Temporal Ensemble Advantage Modeling for Real-World Robot Learning}},
+  author    = {Zhihao Liu and Qiuyi Gu and Yitao Wang and Dongming Qiao and Yixian Zhang and Shuaihang Chen and Liangzhi Shi and Tianxing Zhou and Zefang Huang and Kang Chen and Zhen Guo and Quanlu Zhang and Jincheng Yu and Xiaodan Liang and Guoliang Fan and Yu Wang and Feng Gao and Xinlei Chen and Chao Yu},
+  journal   = {arXiv preprint arXiv:2606.29834},
+  year      = {2026}
+}</pre></div>
           </div>
-        </div>
-      </div>
+        </article>
 
-      <!-- 2024 -->
-      <div class="year-section">
-        <div class="year-header" onclick="toggleYear(this)">
-          <span>2024</span>
-          <span class="year-icon">▼</span>
-        </div>
-        <div class="year-papers collapsed">
-          <div class="pub">
-            <div class="title"><a href="https://openreview.net/pdf?id=T49vPTkIt5" target="_blank">Knowing What Not to Do: Leverage Language Model Insights for Action Space Pruning in Multi-Agent Reinforcement Learning</a></div>
-            <div class="authors"><span class="pub-author-highlight">Zhihao Liu</span>, Xianliang Yang, Zichuan Liu, Yifan Xia, Wei Jiang, Yuanyu Zhang, Lijuan Li, Guoliang Fan, Lei Song, Jiang Bian</div>
-            <div class="venue">Transactions on Machine Learning Research (TMLR)</div>
+        <article class="pub" id="p-prgs" data-year="2026" data-topic="rl">
+          <a class="pub-fig" href="images/pubs/prgs.jpg" target="_blank" rel="noopener"><img src="images/pubs/prgs.jpg" alt="Figure from the paper: Peak-Return Greedy Slicing" loading="lazy" /></a>
+          <div>
+            <h4 class="pub-title"><a href="https://openreview.net/forum?id=7vpehpWnnY" target="_blank" rel="noopener">Peak-Return Greedy Slicing: Subtrajectory Selection for Transformer-based Offline RL</a></h4>
+            <p class="pub-authors">Zhiwei Xu, Miduo Cui, Dapeng Li, <span class="pub-author-highlight">Zhihao Liu</span>, Haifeng Zhang, Hangyu Mao, Guoliang Fan, Bin Zhang</p>
+            <p class="pub-venue">ICLR 2026</p>
+            <p class="pub-abs clamp" id="abs-prgs">Offline reinforcement learning enables policy learning solely from fixed datasets, without costly or risky environment interactions, making it highly valuable for real-world applications. While Transformer-based approaches have recently demonstrated strong sequence modeling capabilities, they typically learn from complete trajectories conditioned on final returns. To mitigate this limitation, we propose the Peak-Return Greedy Slicing (PRGS) framework, which explicitly partitions trajectories at the timestep level and emphasizes high-quality subtrajectories. PRGS first leverages an MMD-based return estimator to characterize the distribution of future returns for state-action pairs, yielding optimistic return estimates. It then performs greedy slicing to extract high-quality subtrajectories for training. During evaluation, an adaptive history truncation mechanism is introduced to align the inference process with the training procedure. Extensive experiments across multiple benchmark datasets indicate that PRGS significantly improves the performance of Transformer-based offline reinforcement learning methods by effectively enhancing their ability to exploit and recombine valuable subtrajectories.</p>
+            <p class="pub-links">
+              <button type="button" class="textbtn" data-abs="abs-prgs" aria-expanded="false" aria-controls="abs-prgs">Full abstract</button>
+              <a href="https://openreview.net/forum?id=7vpehpWnnY" target="_blank" rel="noopener">OpenReview</a>
+              <a href="https://openreview.net/pdf?id=7vpehpWnnY" target="_blank" rel="noopener">PDF</a>
+              <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/439bf902de1807088d8b731ca20b0777-Abstract-Conference.html" target="_blank" rel="noopener">Proceedings</a>
+              <button type="button" class="textbtn" data-toggle="bib-prgs" aria-expanded="false" aria-controls="bib-prgs">BibTeX</button>
+            </p>
+            <div class="pub-bib" id="bib-prgs" hidden><button type="button" class="textbtn" data-copy="bibtext-prgs">Copy</button><pre id="bibtext-prgs">@inproceedings{xu2026peak,
+  title     = {{Peak-Return Greedy Slicing: Subtrajectory Selection for Transformer-based Offline RL}},
+  author    = {Zhiwei Xu and Miduo Cui and Dapeng Li and Zhihao Liu and Haifeng Zhang and Hangyu Mao and Guoliang Fan and Bin Zhang},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2026}
+}</pre></div>
           </div>
+        </article>
 
-          <div class="pub">
-            <div class="title"><a href="https://arxiv.org/abs/2406.03503" target="_blank">Position: Rethinking Post-hoc Search-based Neural Approaches for Solving Large-scale Traveling Salesman Problems</a></div>
-            <div class="authors">Yifan Xia, Xianliang Yang, Zichuan Liu, <span class="pub-author-highlight">Zhihao Liu</span>, Lei Song, Jiang Bian</div>
-            <div class="venue">ICML 2024</div>
-          </div>
-        </div>
-      </div>
+        <h3 class="group-head">2025<span>3 papers</span></h3>
 
-      <!-- 2023 -->
-      <div class="year-section">
-        <div class="year-header" onclick="toggleYear(this)">
-          <span>2023</span>
-          <span class="year-icon">▼</span>
-        </div>
-        <div class="year-papers collapsed">
-          <div class="pub">
-            <div class="title"><a href="https://arxiv.org/abs/2306.07542" target="_blank">A Versatile Multi-Agent Reinforcement Learning Benchmark for Inventory Management</a></div>
-            <div class="authors">Xianliang Yang, <span class="pub-author-highlight">Zhihao Liu</span>, Wei Jiang, Chuheng Zhang, Li Zhao, Lei Song, Jiang Bian</div>
-            <div class="venue">arXiv preprint</div>
+        <article class="pub" id="p-rlux" data-year="2025" data-topic="rl">
+          <a class="pub-fig" href="images/pubs/rlux.jpg" target="_blank" rel="noopener"><img src="images/pubs/rlux.jpg" alt="Figure from the paper: RLux" loading="lazy" /></a>
+          <div>
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2509.15965" target="_blank" rel="noopener">RLux: Flexible and Efficient Large-scale Reinforcement Learning via Macro-to-Micro Flow Transformation</a></h4>
+            <p class="pub-authors"><span class="au-short">Chao Yu, Yuanqing Wang, Zhen Guo, …, <span class="pub-author-highlight">Zhihao Liu</span>, …, Yu Wang <button type="button" class="textbtn" data-authors="1">all 29 authors</button></span><span class="au-full" hidden>Chao Yu, Yuanqing Wang, Zhen Guo, Hao Lin, Si Xu, Hongzhi Zang, Quanlu Zhang, Yongji Wu, Chunyang Zhu, Junhao Hu, Zixiao Huang, Mingjie Wei, Yuqing Xie, Ke Yang, Bo Dai, Zhexuan Xu, Jiakun Du, Xiangyuan Wang, Xu Fu, Letong Shi, <span class="pub-author-highlight">Zhihao Liu</span>, Kang Chen, Weilin Liu, Gang Liu, Boxun Li, Jianlei Yang, Zhi Yang, Guohao Dai, Yu Wang</span></p>
+            <p class="pub-venue">OSDI 2026</p>
+            <p class="pub-abs clamp" id="abs-rlux">Reinforcement learning (RL) has demonstrated immense potential in advancing artificial general intelligence, agentic intelligence, and embodied intelligence. However, the inherent heterogeneity and dynamicity of RL workflows often lead to low hardware utilization and slow training on existing systems. In this paper, we present RLinf, a high-performance RL training system based on our key observation that the major roadblock to efficient RL training lies in system flexibility. To maximize flexibility and efficiency, RLinf is built atop a novel RL system design paradigm called macro-to-micro flow transformation (M2Flow), which automatically breaks down high-level, easy-to-compose RL workflows at both the temporal and spatial dimensions, and recomposes them into optimized execution flows. Supported by RLinf worker&#x27;s adaptive communication capability, we devise context switching and elastic pipelining to realize M2Flow transformation, and a profiling-guided scheduling policy to generate optimal execution plans. Extensive evaluations on both reasoning RL and embodied RL tasks demonstrate that RLinf consistently outperforms state-of-the-art systems, achieving 1.07×-2.43× speedup in end-to-end training throughput.</p>
+            <p class="pub-links">
+              <button type="button" class="textbtn" data-abs="abs-rlux" aria-expanded="false" aria-controls="abs-rlux">Full abstract</button>
+              <a href="https://arxiv.org/abs/2509.15965" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/RLinf/RLinf" target="_blank" rel="noopener">Code</a>
+              <button type="button" class="textbtn" data-toggle="bib-rlux" aria-expanded="false" aria-controls="bib-rlux">BibTeX</button>
+            </p>
+            <div class="pub-bib" id="bib-rlux" hidden><button type="button" class="textbtn" data-copy="bibtext-rlux">Copy</button><pre id="bibtext-rlux">@inproceedings{yu2026rlux,
+  title     = {{RLux: Flexible and Efficient Large-scale Reinforcement Learning via Macro-to-Micro Flow Transformation}},
+  author    = {Chao Yu and Yuanqing Wang and Zhen Guo and Hao Lin and Si Xu and Hongzhi Zang and Quanlu Zhang and Yongji Wu and Chunyang Zhu and Junhao Hu and Zixiao Huang and Mingjie Wei and Yuqing Xie and Ke Yang and Bo Dai and Zhexuan Xu and Jiakun Du and Xiangyuan Wang and Xu Fu and Letong Shi and Zhihao Liu and Kang Chen and Weilin Liu and Gang Liu and Boxun Li and Jianlei Yang and Zhi Yang and Guohao Dai and Yu Wang},
+  booktitle = {USENIX Symposium on Operating Systems Design and Implementation (OSDI)},
+  year      = {2026}
+}</pre></div>
           </div>
+        </article>
 
-          <div class="pub">
-            <div class="title">Hierarchical Multi-Agent Reinforcement Learning with Intrinsic Reward Rectification</div>
-            <div class="authors"><span class="pub-author-highlight">Zhihao Liu</span>, Zhiwei Xu, Guoliang Fan</div>
-            <div class="venue">ICASSP 2023</div>
+        <article class="pub" id="p-pirl" data-year="2025" data-topic="vla">
+          <a class="pub-fig" href="images/pubs/pirl.jpg" target="_blank" rel="noopener"><img src="images/pubs/pirl.jpg" alt="Figure from the paper: πRL" loading="lazy" /></a>
+          <div>
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2510.25889" target="_blank" rel="noopener">π<sub>RL</sub>: Online RL Fine-tuning for Flow-based Vision-Language-Action Models</a></h4>
+            <p class="pub-authors"><span class="au-short">Kang Chen*, <span class="pub-author-highlight">Zhihao Liu*</span>, Tonghe Zhang*, …, Chao Yu <button type="button" class="textbtn" data-authors="1">all 16 authors</button></span><span class="au-full" hidden>Kang Chen*, <span class="pub-author-highlight">Zhihao Liu*</span>, Tonghe Zhang*, Zhen Guo, Si Xu, Hao Lin, Hongzhi Zang, Xiang Li, Bingwen Wei, Jiakai Zhou, Quanlu Zhang, Zhaofei Yu, Guoliang Fan, Tiejun Huang, Yu Wang, Chao Yu</span></p>
+            <p class="pub-venue preprint">arXiv preprint, 2025</p>
+            <p class="pub-abs clamp" id="abs-pirl">Vision-Language-Action (VLA) models enable robots to understand and perform complex tasks from multimodal input. Although recent work explores using reinforcement learning (RL) to automate the laborious data collection process in scaling supervised fine-tuning (SFT), applying RL to large-scale flow-based VLAs (\eg, π_0, π_{0.5}) remains challenging due to intractable action log-likelihoods raised from flow matching. We address this challenge with π_{RL}, featuring two technical approaches: (1) Flow-Noise models the denoising process as a discrete-time MDP with a learnable noise network for exact log-likelihood computation. (2) Flow-SDE integrates denoising with agent-environment interaction, formulating a two-layer MDP that employs ODE-to-SDE conversion for efficient RL exploration. We evaluate π_{RL} across various benchmarks, with experiments demonstrating that RL yields significant performance improvements in both in-distribution and out-of-distribution settings.</p>
+            <p class="pub-links">
+              <button type="button" class="textbtn" data-abs="abs-pirl" aria-expanded="false" aria-controls="abs-pirl">Full abstract</button>
+              <a href="https://arxiv.org/abs/2510.25889" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/RLinf/RLinf" target="_blank" rel="noopener">Code</a>
+              <button type="button" class="textbtn" data-toggle="bib-pirl" aria-expanded="false" aria-controls="bib-pirl">BibTeX</button>
+            </p>
+            <div class="pub-bib" id="bib-pirl" hidden><button type="button" class="textbtn" data-copy="bibtext-pirl">Copy</button><pre id="bibtext-pirl">@article{chen2025pirl,
+  title     = {{$\pi_{\texttt{RL}}$: Online RL Fine-tuning for Flow-based Vision-Language-Action Models}},
+  author    = {Kang Chen and Zhihao Liu and Tonghe Zhang and Zhen Guo and Si Xu and Hao Lin and Hongzhi Zang and Xiang Li and Bingwen Wei and Jiakai Zhou and Quanlu Zhang and Zhaofei Yu and Guoliang Fan and Tiejun Huang and Yu Wang and Chao Yu},
+  journal   = {arXiv preprint arXiv:2510.25889},
+  year      = {2025}
+}</pre></div>
           </div>
-        </div>
-      </div>
+        </article>
 
-      <!-- 2021 -->
-      <div class="year-section">
-        <div class="year-header" onclick="toggleYear(this)">
-          <span>2021</span>
-          <span class="year-icon">▼</span>
-        </div>
-        <div class="year-papers collapsed">
-          <div class="pub">
-            <div class="title">E-ACJ: Accurate Junction Extraction for Event Cameras</div>
-            <div class="authors"><span class="pub-author-highlight">Zhihao Liu</span>, Yuqian Fu</div>
-            <div class="venue">ICIP 2021</div>
+        <article class="pub" id="p-rluxvla" data-year="2025" data-topic="vla">
+          <a class="pub-fig" href="images/pubs/rluxvla.jpg" target="_blank" rel="noopener"><img src="images/pubs/rluxvla.jpg" alt="Figure from the paper: RLux-VLA" loading="lazy" /></a>
+          <div>
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2510.06710" target="_blank" rel="noopener">RLux-VLA: A Unified and Efficient Framework for Reinforcement Learning of Vision-Language-Action Models</a></h4>
+            <p class="pub-authors"><span class="au-short">Hongzhi Zang*, Mingjie Wei*, Si Xu, …, <span class="pub-author-highlight">Zhihao Liu</span>, …, Yu Wang <button type="button" class="textbtn" data-authors="1">all 20 authors</button></span><span class="au-full" hidden>Hongzhi Zang*, Mingjie Wei*, Si Xu, Yongji Wu, Zhen Guo, Yuanqing Wang, Hao Lin, Peihong Wang, Hua Yuan, Yixian Zhang, Liangzhi Shi, Yuqing Xie, Zhexuan Xu, <span class="pub-author-highlight">Zhihao Liu</span>, Kang Chen, Wenhao Tang, Quanlu Zhang, Weinan Zhang, Chao Yu, Yu Wang</span></p>
+            <p class="pub-venue">RSS 2026</p>
+            <p class="pub-abs clamp" id="abs-rluxvla">Recent studies have demonstrated the potential of reinforcement learning (RL) to improve the task performance of vision-language-action (VLA) models through interaction. However, current efforts remain fragmented, lacking a unified platform for fair comparison across architectures and algorithms, as well as an efficient system design for scalable training. Therefore, we present RLinf-VLA, a unified and efficient framework for scalable RL training of VLA models. RLinf-VLA standardizes the integration of diverse VLA architectures, RL algorithms, and heterogeneous simulators through a unified interface, enabling extensibility and reproducibility. To improve efficiency, the framework adopts a flexible resource allocation architecture for rendering, inference, and training in RL pipelines. In particular, RLinf-VLA introduces a hybrid fine-grained pipeline allocation strategy that achieves a 1.61×-1.88× training speedup on ManiSkill. Using this framework, RL-trained models achieve strong performance across embodied benchmarks, including 98.11% success on 130 LIBERO tasks, 97.66% success on 25 ManiSkill tasks, and 84.63% average success across 6 RoboTwin tasks. In addition, RLinf-VLA distills a set of effective practices for RL-based VLA training. We envision RLinf-VLA as a foundational framework for efficient, unified, and reproducible research in embodied intelligence.</p>
+            <p class="pub-links">
+              <button type="button" class="textbtn" data-abs="abs-rluxvla" aria-expanded="false" aria-controls="abs-rluxvla">Full abstract</button>
+              <a href="https://arxiv.org/abs/2510.06710" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/RLinf/RLinf" target="_blank" rel="noopener">Code</a>
+              <button type="button" class="textbtn" data-toggle="bib-rluxvla" aria-expanded="false" aria-controls="bib-rluxvla">BibTeX</button>
+            </p>
+            <div class="pub-bib" id="bib-rluxvla" hidden><button type="button" class="textbtn" data-copy="bibtext-rluxvla">Copy</button><pre id="bibtext-rluxvla">@inproceedings{zang2026rluxvla,
+  title     = {{RLux-VLA: A Unified and Efficient Framework for Reinforcement Learning of Vision-Language-Action Models}},
+  author    = {Hongzhi Zang and Mingjie Wei and Si Xu and Yongji Wu and Zhen Guo and Yuanqing Wang and Hao Lin and Peihong Wang and Hua Yuan and Yixian Zhang and Liangzhi Shi and Yuqing Xie and Zhexuan Xu and Zhihao Liu and Kang Chen and Wenhao Tang and Quanlu Zhang and Weinan Zhang and Chao Yu and Yu Wang},
+  booktitle = {Robotics: Science and Systems (RSS)},
+  year      = {2026}
+}</pre></div>
           </div>
-        </div>
+        </article>
+
+        <h3 class="group-head">2024<span>2 papers</span></h3>
+
+        <article class="pub" id="p-espark" data-year="2024" data-topic="rl">
+          <a class="pub-fig" href="images/pubs/espark.jpg" target="_blank" rel="noopener"><img src="images/pubs/espark.jpg" alt="Figure from the paper: Knowing What Not to Do" loading="lazy" /></a>
+          <div>
+            <h4 class="pub-title"><a href="https://openreview.net/forum?id=T49vPTkIt5" target="_blank" rel="noopener">Knowing What Not to Do: Leverage Language Model Insights for Action Space Pruning in Multi-Agent Reinforcement Learning</a></h4>
+            <p class="pub-authors"><span class="pub-author-highlight">Zhihao Liu</span>, Xianliang Yang, Zichuan Liu, Yifan Xia, Wei Jiang, Yuanyu Zhang, Lijuan Li, Guoliang Fan, Lei Song, Jiang Bian</p>
+            <p class="pub-venue">TMLR 2025</p>
+            <p class="pub-abs clamp" id="abs-espark">Multi-agent reinforcement learning (MARL) is employed to develop autonomous agents that can learn to adopt cooperative or competitive strategies within complex environments. However, the linear increase in the number of agents leads to a combinatorial explosion of the action space, which may result in algorithmic instability, difficulty in convergence, or entrapment in local optima. While researchers have designed a variety of effective algorithms to compress the action space, these methods also introduce new challenges, such as the need for manually designed prior knowledge or reliance on the structure of the problem, which diminishes the applicability of these techniques. In this paper, we introduce Evolutionary action SPAce Reduction with Knowledge (eSpark), an exploration function generation framework driven by large language models (LLMs) to boost exploration and prune unnecessary actions in MARL. Using just a basic prompt that outlines the overall task and setting, eSpark is capable of generating exploration functions in a zero-shot manner, identifying and pruning redundant or irrelevant state-action pairs, and then achieving autonomous improvement from policy feedback. In reinforcement learning tasks involving inventory management and traffic light control encompassing a total of 15 scenarios, eSpark consistently outperforms the combined MARL algorithm in all scenarios, achieving an average performance gain of 34.4% and 9.9% in the two types of tasks respectively. Additionally, eSpark has proven to be capable of managing situations with a large number of agents, securing a 29.7% improvement in scalability challenges that featured over 500 agents. The code can be found in https://github.com/LiuZhihao2022/eSpark.git.</p>
+            <p class="pub-links">
+              <button type="button" class="textbtn" data-abs="abs-espark" aria-expanded="false" aria-controls="abs-espark">Full abstract</button>
+              <a href="https://openreview.net/forum?id=T49vPTkIt5" target="_blank" rel="noopener">OpenReview</a>
+              <a href="https://openreview.net/pdf?id=T49vPTkIt5" target="_blank" rel="noopener">PDF</a>
+              <a href="https://arxiv.org/abs/2405.16854" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/LiuZhihao2022/eSpark" target="_blank" rel="noopener">Code</a>
+              <button type="button" class="textbtn" data-toggle="bib-espark" aria-expanded="false" aria-controls="bib-espark">BibTeX</button>
+            </p>
+            <div class="pub-bib" id="bib-espark" hidden><button type="button" class="textbtn" data-copy="bibtext-espark">Copy</button><pre id="bibtext-espark">@article{liu2025knowing,
+  title     = {{Knowing What Not to Do: Leverage Language Model Insights for Action Space Pruning in Multi-Agent Reinforcement Learning}},
+  author    = {Zhihao Liu and Xianliang Yang and Zichuan Liu and Yifan Xia and Wei Jiang and Yuanyu Zhang and Lijuan Li and Guoliang Fan and Lei Song and Jiang Bian},
+  journal   = {Transactions on Machine Learning Research},
+  year      = {2025}
+}</pre></div>
+          </div>
+        </article>
+
+        <article class="pub" id="p-tsp" data-year="2024" data-topic="other">
+          <a class="pub-fig" href="images/pubs/tsp.jpg" target="_blank" rel="noopener"><img src="images/pubs/tsp.jpg" alt="Figure from the paper: Position" loading="lazy" /></a>
+          <div>
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2406.03503" target="_blank" rel="noopener">Position: Rethinking Post-hoc Search-based Neural Approaches for Solving Large-scale Traveling Salesman Problems</a></h4>
+            <p class="pub-authors">Yifan Xia, Xianliang Yang, Zichuan Liu, <span class="pub-author-highlight">Zhihao Liu</span>, Lei Song, Jiang Bian</p>
+            <p class="pub-venue">ICML 2024</p>
+            <p class="pub-abs clamp" id="abs-tsp">Recent advancements in solving large-scale traveling salesman problems (TSP) utilize the heatmap-guided Monte Carlo tree search (MCTS) paradigm, where machine learning (ML) models generate heatmaps, indicating the probability distribution of each edge being part of the optimal solution, to guide MCTS in solution finding. However, our theoretical and experimental analysis raises doubts about the effectiveness of ML-based heatmap generation. In support of this, we demonstrate that a simple baseline method can outperform complex ML approaches in heatmap generation. Furthermore, we question the practical value of the heatmap-guided MCTS paradigm. To substantiate this, our findings show its inferiority to the LKH-3 heuristic despite the paradigm&#x27;s reliance on problem-specific, hand-crafted strategies. For the future, we suggest research directions focused on developing more theoretically sound heatmap generation methods and exploring autonomous, generalizable ML approaches for combinatorial problems. The code is available for review: https://github.com/xyfffff/rethink_mcts_for_tsp.</p>
+            <p class="pub-links">
+              <button type="button" class="textbtn" data-abs="abs-tsp" aria-expanded="false" aria-controls="abs-tsp">Full abstract</button>
+              <a href="https://arxiv.org/abs/2406.03503" target="_blank" rel="noopener">arXiv</a>
+              <button type="button" class="textbtn" data-toggle="bib-tsp" aria-expanded="false" aria-controls="bib-tsp">BibTeX</button>
+            </p>
+            <div class="pub-bib" id="bib-tsp" hidden><button type="button" class="textbtn" data-copy="bibtext-tsp">Copy</button><pre id="bibtext-tsp">@inproceedings{xia2024position,
+  title     = {{Position: Rethinking Post-hoc Search-based Neural Approaches for Solving Large-scale Traveling Salesman Problems}},
+  author    = {Yifan Xia and Xianliang Yang and Zichuan Liu and Zhihao Liu and Lei Song and Jiang Bian},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2024}
+}</pre></div>
+          </div>
+        </article>
+
+        <h3 class="group-head">2023<span>2 papers</span></h3>
+
+        <article class="pub" id="p-inventory" data-year="2023" data-topic="rl">
+          <a class="pub-fig" href="images/pubs/inventory.jpg" target="_blank" rel="noopener"><img src="images/pubs/inventory.jpg" alt="Figure from the paper: A Versatile Multi-Agent Reinforcement Learning Benchmark for Inventory Management" loading="lazy" /></a>
+          <div>
+            <h4 class="pub-title"><a href="https://arxiv.org/abs/2306.07542" target="_blank" rel="noopener">A Versatile Multi-Agent Reinforcement Learning Benchmark for Inventory Management</a></h4>
+            <p class="pub-authors">Xianliang Yang, <span class="pub-author-highlight">Zhihao Liu</span>, Wei Jiang, Chuheng Zhang, Li Zhao, Lei Song, Jiang Bian</p>
+            <p class="pub-venue preprint">arXiv preprint, 2023</p>
+            <p class="pub-abs clamp" id="abs-inventory">Multi-agent reinforcement learning (MARL) models multiple agents that interact and learn within a shared environment. This paradigm is applicable to various industrial scenarios such as autonomous driving, quantitative trading, and inventory management. However, applying MARL to these real-world scenarios is impeded by many challenges such as scaling up, complex agent interactions, and non-stationary dynamics. To incentivize the research of MARL on these challenges, we develop MABIM (Multi-Agent Benchmark for Inventory Management) which is a multi-echelon, multi-commodity inventory management simulator that can generate versatile tasks with these different challenging properties. Based on MABIM, we evaluate the performance of classic operations research (OR) methods and popular MARL algorithms on these challenging tasks to highlight their weaknesses and potential.</p>
+            <p class="pub-links">
+              <button type="button" class="textbtn" data-abs="abs-inventory" aria-expanded="false" aria-controls="abs-inventory">Full abstract</button>
+              <a href="https://arxiv.org/abs/2306.07542" target="_blank" rel="noopener">arXiv</a>
+              <button type="button" class="textbtn" data-toggle="bib-inventory" aria-expanded="false" aria-controls="bib-inventory">BibTeX</button>
+            </p>
+            <div class="pub-bib" id="bib-inventory" hidden><button type="button" class="textbtn" data-copy="bibtext-inventory">Copy</button><pre id="bibtext-inventory">@article{yang2023versatile,
+  title     = {{A Versatile Multi-Agent Reinforcement Learning Benchmark for Inventory Management}},
+  author    = {Xianliang Yang and Zhihao Liu and Wei Jiang and Chuheng Zhang and Li Zhao and Lei Song and Jiang Bian},
+  journal   = {arXiv preprint arXiv:2306.07542},
+  year      = {2023}
+}</pre></div>
+          </div>
+        </article>
+
+        <article class="pub" id="p-hmarl" data-year="2023" data-topic="rl">
+          <a class="pub-fig" href="images/pubs/hmarl.jpg" target="_blank" rel="noopener"><img src="images/pubs/hmarl.jpg" alt="Figure from the paper: Hierarchical Multi-Agent Reinforcement Learning with Intrinsic Reward Rectification" loading="lazy" /></a>
+          <div>
+            <h4 class="pub-title"><a href="https://doi.org/10.1109/ICASSP49357.2023.10095374" target="_blank" rel="noopener">Hierarchical Multi-Agent Reinforcement Learning with Intrinsic Reward Rectification</a></h4>
+            <p class="pub-authors"><span class="pub-author-highlight">Zhihao Liu</span>, Zhiwei Xu, Guoliang Fan</p>
+            <p class="pub-venue">ICASSP 2023</p>
+            <p class="pub-abs clamp" id="abs-hmarl">Hierarchical reinforcement learning (HRL) is a promising approach to solving long-term decision problems and complex tasks, as high-level policy can guide the training procedure of low-level policy with macro actions and intrinsic rewards. However, the amount that macro actions influence decision-making, which affects how much internal rewards should be given to low-level policy, is disregarded by current HRL algorithms. It may be reasonable to provide low-level policy with less intrinsic rewards if macro actions are less important in decision-making. In this paper, we propose a value decomposition based hierarchical multi-agent reinforcement learning method with intrinsic reward rectification, which can determine the effectiveness of macro actions and correct the intrinsic rewards. We show that our proposed method significantly outperforms the state-of-the-art value decomposition approaches on the StarCraft Multi-Agent Challenge platform.</p>
+            <p class="pub-links">
+              <button type="button" class="textbtn" data-abs="abs-hmarl" aria-expanded="false" aria-controls="abs-hmarl">Full abstract</button>
+              <a href="https://doi.org/10.1109/ICASSP49357.2023.10095374" target="_blank" rel="noopener">IEEE Xplore</a>
+              <button type="button" class="textbtn" data-toggle="bib-hmarl" aria-expanded="false" aria-controls="bib-hmarl">BibTeX</button>
+            </p>
+            <div class="pub-bib" id="bib-hmarl" hidden><button type="button" class="textbtn" data-copy="bibtext-hmarl">Copy</button><pre id="bibtext-hmarl">@inproceedings{liu2023hierarchical,
+  title     = {{Hierarchical Multi-Agent Reinforcement Learning with Intrinsic Reward Rectification}},
+  author    = {Zhihao Liu and Zhiwei Xu and Guoliang Fan},
+  booktitle = {IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  year      = {2023},
+  doi       = {10.1109/ICASSP49357.2023.10095374}
+}</pre></div>
+          </div>
+        </article>
+
+        <h3 class="group-head">2021<span>1 paper</span></h3>
+
+        <article class="pub" id="p-eacj" data-year="2021" data-topic="other">
+          <a class="pub-fig" href="images/pubs/eacj.jpg" target="_blank" rel="noopener"><img src="images/pubs/eacj.jpg" alt="Figure from the paper: E-ACJ" loading="lazy" /></a>
+          <div>
+            <h4 class="pub-title"><a href="https://doi.org/10.1109/ICIP42928.2021.9506648" target="_blank" rel="noopener">E-ACJ: Accurate Junction Extraction for Event Cameras</a></h4>
+            <p class="pub-authors"><span class="pub-author-highlight">Zhihao Liu</span>, Yuqian Fu</p>
+            <p class="pub-venue">ICIP 2021</p>
+            <p class="pub-abs clamp" id="abs-eacj">Junctions reflect the important geometrical structure information of the image, and are of primary significance to applications such as image matching and motion analysis. Previous event-based feature extraction methods are mainly focused on corners, which mainly find their locations, however, ignoring the geometrical structure information like orientations and scales of edges. This paper adapts the frame-based a-contrario junction detector(ACJ) to event data, proposing the event-based a-contrario junction detector(e-ACJ), which yields junctions&#x27; locations while giving the scales and orientations of their branches. The proposed method relies on an a-contrario model and can operate on asynchronous events directly without generating synthesized event frames. We evaluate the performance on public event datasets. The result shows our method successfully finds the orientations and scales of branches, while maintaining high accuracy in junction&#x27;s location.</p>
+            <p class="pub-links">
+              <button type="button" class="textbtn" data-abs="abs-eacj" aria-expanded="false" aria-controls="abs-eacj">Full abstract</button>
+              <a href="https://doi.org/10.1109/ICIP42928.2021.9506648" target="_blank" rel="noopener">IEEE Xplore</a>
+              <a href="https://arxiv.org/abs/2101.11251" target="_blank" rel="noopener">arXiv</a>
+              <button type="button" class="textbtn" data-toggle="bib-eacj" aria-expanded="false" aria-controls="bib-eacj">BibTeX</button>
+            </p>
+            <div class="pub-bib" id="bib-eacj" hidden><button type="button" class="textbtn" data-copy="bibtext-eacj">Copy</button><pre id="bibtext-eacj">@inproceedings{liu2021eacj,
+  title     = {{E-ACJ: Accurate Junction Extraction for Event Cameras}},
+  author    = {Zhihao Liu and Yuqian Fu},
+  booktitle = {IEEE International Conference on Image Processing (ICIP)},
+  year      = {2021},
+  doi       = {10.1109/ICIP42928.2021.9506648}
+}</pre></div>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- Experience -->
     <section id="experience">
       <h2>Experience</h2>
-      <div class="card">
-        <div style="display:flex; align-items:center; gap:20px;">
-          <div style="flex-shrink:0; width:84px; height:60px; display:flex; align-items:center; justify-content:center;">
-            <img src="qwen_logo.webp" alt="Qwen" style="width:60px; height:60px; object-fit:contain;" />
-          </div>
-          <div style="flex:1;">
-            <div style="font-weight:700; font-size:16px; margin-bottom:4px;">Alibaba</div>
-            <div style="color:var(--muted); font-size:14px;">Research Intern · Qwen-VL Team · Jul 2026 – Present</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="display:flex; align-items:center; gap:20px;">
-          <div style="flex-shrink:0; width:84px; height:60px; display:flex; align-items:center; justify-content:center;">
-            <img src="logo_rlinf.svg" alt="RLinf" style="width:84px; height:60px; object-fit:contain;" />
-          </div>
-          <div style="flex:1;">
-            <div style="font-weight:700; font-size:16px; margin-bottom:4px;">Infinigence AI</div>
-            <div style="color:var(--muted); font-size:14px;">Research Intern · RLinf Team · Jun 2025 – Jun 2026</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="display:flex; align-items:center; gap:20px;">
-          <div style="flex-shrink:0; width:84px; height:60px; display:flex; align-items:center; justify-content:center;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" width="46" height="46">
+      <ul class="cv">
+        <li>
+          <div class="cv-when">Jul 2026 – Present</div>
+          <div class="cv-logo"><img src="qwen_logo.webp" alt="" /></div>
+          <div class="cv-what"><b>Alibaba</b><span>Research Intern, Qwen-VL Team</span></div>
+        </li>
+        <li>
+          <div class="cv-when">Jun 2025 – Jun 2026</div>
+          <div class="cv-logo"><img src="logo_rlinf.svg" alt="" /></div>
+          <div class="cv-what"><b>Infinigence AI</b><span>Research Intern, RLinf Team</span></div>
+        </li>
+        <li>
+          <div class="cv-when">Feb 2023 – Jun 2024</div>
+          <div class="cv-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" width="36" height="36" aria-hidden="true">
               <rect x="1" y="1" width="10" height="10" fill="#F25022"/>
               <rect x="12" y="1" width="10" height="10" fill="#7FBA00"/>
               <rect x="1" y="12" width="10" height="10" fill="#00A4EF"/>
               <rect x="12" y="12" width="10" height="10" fill="#FFB900"/>
             </svg>
           </div>
-          <div style="flex:1;">
-            <div style="font-weight:700; font-size:16px; margin-bottom:4px;">Microsoft Research Asia (MSRA)</div>
-            <div style="color:var(--muted); font-size:14px;">Research Intern · Machine Learning Group · Feb 2023 – Jun 2024</div>
-          </div>
-        </div>
-      </div>
+          <div class="cv-what"><b>Microsoft Research Asia (MSRA)</b><span>Research Intern, Machine Learning Group</span></div>
+        </li>
+      </ul>
+
+      <h3 class="cv-head">Education</h3>
+      <ul class="cv">
+        <li>
+          <div class="cv-when">2022 – 2027 (expected)</div>
+          <div class="cv-logo" aria-hidden="true"></div>
+          <div class="cv-what"><b>Institute of Automation, Chinese Academy of Sciences</b><span>PhD student, advised by Prof. Guoliang Fan. Jointly trained at Zhongguancun Academy with Prof. Chao Yu.</span></div>
+        </li>
+        <li>
+          <div class="cv-when">2018 – 2022</div>
+          <div class="cv-logo" aria-hidden="true"></div>
+          <div class="cv-what"><b>Wuhan University</b><span>B.Eng., advised by Prof. Wen Yang</span></div>
+        </li>
+      </ul>
     </section>
+  </main>
 
-    </main>
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Zhihao Liu</span>
+      <span>Last updated December 2026</span>
+    </div>
+  </footer>
 
-    <footer>
-      <div>
-        © <span id="year"></span> Zhihao Liu.
-      </div>
-      <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+  <script>
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Toggle year sections
-        function toggleYear(header) {
-          const papers = header.nextElementSibling;
-          header.classList.toggle('active');
-          papers.classList.toggle('collapsed');
+  /* ---------- Publications: group by year or by topic; abstract, authors and BibTeX toggles ---------- */
+  (function(){
+    var box = document.getElementById('pubs');
+    var pubs = Array.prototype.slice.call(box.querySelectorAll('.pub'));   // document order = newest first
+    var TOPICS = [['vla', 'RL for VLA'], ['agent', 'Robot-use Agent'], ['rl', 'Reinforcement Learning'], ['other', 'Other']];
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.views button'));
+
+    function render(view){
+      var groups = [];
+      if (view === 'topic'){
+        TOPICS.forEach(function(t){ groups.push([t[1], pubs.filter(function(p){ return p.dataset.topic === t[0]; })]); });
+      } else {
+        pubs.forEach(function(p){
+          var g = groups[groups.length - 1];
+          if (!g || g[0] !== p.dataset.year) groups.push(g = [p.dataset.year, []]);
+          g[1].push(p);
+        });
+      }
+      box.textContent = '';
+      groups.forEach(function(g){
+        if (!g[1].length) return;
+        var h = document.createElement('h3'); h.className = 'group-head'; h.textContent = g[0];
+        var n = document.createElement('span'); n.textContent = g[1].length + (g[1].length > 1 ? ' papers' : ' paper'); h.appendChild(n);
+        box.appendChild(h);
+        g[1].forEach(function(p){ box.appendChild(p); });
+      });
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.view === view)); });
+    }
+    buttons.forEach(function(b){ b.addEventListener('click', function(){ render(b.dataset.view); }); });
+
+    box.addEventListener('click', function(e){
+      var t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.toggle){
+        var panel = document.getElementById(t.dataset.toggle);
+        var open = panel.hidden;
+        panel.hidden = !open;
+        t.setAttribute('aria-expanded', String(open));
+      } else if (t.dataset.abs){
+        var abs = document.getElementById(t.dataset.abs);
+        var clamped = abs.classList.toggle('clamp');
+        t.textContent = clamped ? 'Full abstract' : 'Less';
+        t.setAttribute('aria-expanded', String(!clamped));
+      } else if (t.dataset.authors){
+        var p = t.closest('.pub-authors');
+        p.querySelector('.au-short').hidden = true;
+        p.querySelector('.au-full').hidden = false;
+      } else if (t.dataset.copy){
+        var text = document.getElementById(t.dataset.copy).textContent;
+        var done = function(){ t.textContent = 'Copied'; setTimeout(function(){ t.textContent = 'Copy'; }, 1600); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){});
+      }
+    });
+  })();
+
+  /* ---------- Top bar: mark the section in view ---------- */
+  (function(){
+    if (!('IntersectionObserver' in window)) return;
+    var links = {};
+    document.querySelectorAll('.topbar nav a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          Object.keys(links).forEach(function(k){ links[k].removeAttribute('aria-current'); });
+          links[en.target.id].setAttribute('aria-current', 'true');
         }
-      </script>
-    </footer>
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(links).forEach(function(id){ io.observe(document.getElementById(id)); });
+  })();
 
-  </div>
+  </script>
 </body>
 </html>
